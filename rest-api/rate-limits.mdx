@@ -8,7 +8,7 @@ description: "Check your current API key's rate limit status, tier information, 
 
 Check your current API key's rate limit status, tier information, and remaining quota across all features.
 
-**What's returned:** Your current tier (free/pro/ultra), API request limits (per-minute sliding window), WebSocket connection limits, bulk check capacity, and feed daily quota. Also includes `reset_at` timestamp for when limits refresh.
+**What's returned:** Your current tier (for example `sandbox`, `basic`, `pro` or `ultra`), API request limits (per-minute sliding window), WebSocket connection limits, bulk check capacity, and feed daily quota. Also includes `reset_at` timestamp for when limits refresh.
 
 **Use cases:** Monitor quota consumption in production, display remaining capacity in dashboards, or implement client-side throttling to avoid hitting limits.
 
@@ -17,7 +17,7 @@ Check your current API key's rate limit status, tier information, and remaining 
 ### Response
 
 ```json
-{ "status_code": 0, "data": { "tier": "basic", "api": { "limit": 30, "remaining": 28, "reset_at": 1234567890 }, "websocket": { "limit": 10, "current": 2 } } }
+{ "status_code": 0, "data": { "tier": "basic", "api": { "limit": 30, "remaining": 28, "reset_at": 1234567890 }, "websocket": { "limit": 20, "current": 2 }, "daily": { "limit": 10000, "used": 2, "remaining": 9998, "reset_at": "2026-01-02T00:00:00.000Z" }, "bulk_check_limit": 10 } }
 ```
 
 ### Examples

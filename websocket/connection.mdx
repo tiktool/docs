@@ -1,7 +1,7 @@
 ---
 noindex: true
 title: "WebSocket Connection"
-description: "Connect to TikTok Live streams via WebSocket for real-time chat, gift, and viewer events with sub-50ms latency."
+description: "Connect to TikTok Live streams via WebSocket for real-time chat, gift, and viewer events."
 ---
 
 ## Connection URL
@@ -188,7 +188,7 @@ function connect() {
   });
 
   ws.on('close', (code) => {
-    if (code !== 4003) { // Don't reconnect on auth errors
+    if (![4400, 4401, 4403].includes(code)) { // Don't reconnect on bad parameters, key or permission
       setTimeout(connect, reconnectDelay);
       reconnectDelay = Math.min(reconnectDelay * 2, 30000);
     }

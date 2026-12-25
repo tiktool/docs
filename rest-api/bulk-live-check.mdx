@@ -8,9 +8,9 @@ description: "Check live status for multiple TikTok users in a single request. R
 
 Check live status for multiple TikTok users in a single request. Returns the same data as `check_alive` but for up to 200 users simultaneously.
 
-**Batch limits:** Sandbox: up to 5 users, Basic: up to 10 users, Pro: up to 50 users, Ultra: up to 100 users, Agency: up to 200 users per request. Pass usernames as a JSON array in the request body.
+**Batch limits:** Basic: up to 10 users, Pro and Agency Starter: up to 50 users, Ultra: up to 100 users, Agency Global: up to 200 users per request. Not included in Sandbox. Pass usernames as a JSON array in the request body.
 
-**Response data:** Returns an array with each user's `unique_id`, `room_id`, `alive` status, `title`, and `userCount`. Users who are offline return `alive: false` with an empty `room_id`.
+**Response data:** Returns an array with one entry per user: `unique_id`, `alive` (true or false), `alive_status`, `room_id`, `title` and `user_count`. Use `alive` to tell who is live: an offline user can still have a `room_id` from an earlier live, and `title` and `user_count` can be `null`.
 
 **Use cases:** Creator monitoring dashboards that track dozens of streamers, automated alert systems, multi-stream aggregators, or periodically scanning talent rosters to detect who's live.
 
@@ -23,7 +23,13 @@ Check live status for multiple TikTok users in a single request. Returns the sam
 ### Response
 
 ```json
-{ "status_code": 0, "data": { "user1": true, "user2": false, "user3": true } }
+{
+  "status_code": 0,
+  "data": [
+    { "unique_id": "user1", "alive": true, "alive_status": "live", "room_id": "7723272438150073101", "title": "My live", "user_count": null },
+    { "unique_id": "user2", "alive": false, "alive_status": "offline", "room_id": "7652613286029986574", "title": null, "user_count": null }
+  ]
+}
 ```
 
 ### Examples
@@ -36,7 +42,7 @@ const res = await fetch('https://api.tik.tools/webcast/bulk_live_check?apiKey=YO
   body: JSON.stringify({ unique_ids: ['user1', 'user2', 'user3'] })
 });
 const { data } = await res.json();
-Object.entries(data).forEach(([user, live]) => console.log(`${user}: ${live}`));
+data.forEach((u) => console.log(`${u.unique_id}: ${u.alive ? 'Live' : 'Offline'}`));
 ````
 
 ```python Python
@@ -44,8 +50,8 @@ import requests
 res = requests.post('https://api.tik.tools/webcast/bulk_live_check',
     params={'apiKey': 'YOUR_KEY'},
     json={'unique_ids': ['user1', 'user2', 'user3']})
-for user, live in res.json()['data'].items():
-    print(f"{user}: {'Live' if live else 'Offline'}")
+for u in res.json()['data']:
+    print(f"{u['unique_id']}: {'Live' if u['alive'] else 'Offline'}")
 ```
 
 ```bash cURL

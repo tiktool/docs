@@ -10,57 +10,58 @@ When a WebSocket connection closes, it includes a numeric code and a reason stri
 
 ### Standard Codes
 
-| Code | Name | Description |
-|------|------|-------------|
-| `1000` | Normal Closure | Clean disconnect - stream ended or you closed the connection |
-| `1001` | Going Away | Server shutting down or stream ended |
-| `1006` | Abnormal Closure | Connection dropped without a close frame (network issue) |
-| `1008` | Policy Violation | Violated rate limits or usage policy |
-| `1011` | Internal Error | Server-side error - reconnect with backoff |
+| Code | Name | What to do |
+|------|------|------------|
+| `1000` | Normal Closure | You closed the connection. Nothing to do |
+| `1006` | Abnormal Closure | The connection dropped without a close frame, usually a network issue. Reconnect with backoff |
+| `1011` | Internal Error | Server-side error. Reconnect with backoff |
+| `1012` | Service Restart | The server is restarting. Reconnect after a few seconds |
 
 ### TikTool Custom Codes
 
-| Code | Name | Description |
-|------|------|-------------|
-| `4000` | Stream Offline | The TikTok user is not currently live |
-| `4001` | Stream Ended | The live stream ended while you were connected |
-| `4002` | Rate Limited | Too many connections - wait and retry |
-| `4003` | Authentication Failed | Invalid API key or expired JWT token |
-| `4004` | User Not Found | The TikTok username doesn't exist |
-| `4005` | Tier Limit | Connection limit reached for your tier |
-| `4006` | Duration Limit | Maximum per-connection duration reached (Sandbox: 2 hours, Basic: 8 hours, Pro: 12 hours, Ultra and Agency: 24 hours) |
-| `4007` | Server Overloaded | Server at capacity - retry with exponential backoff |
-| `4401` | Evaluation Period Ended | The Sandbox 7-day evaluation has ended - move to a paid plan at [tik.tools/pricing](https://tik.tools/pricing) |
+| Code | Name | Meaning | What to do |
+|------|------|---------|------------|
+| `4005` | STREAM_END | The creator ended or restarted the live. A [`streamEnd`](/websocket/events) event arrives just before the close | Reconnect when they are live again |
+| `4006` | NO_MESSAGES_TIMEOUT | No messages arrived within the timeout period | Reconnect |
+| `4400` | INVALID_OPTIONS | A required parameter is missing, for example `uniqueId` | Fix the request, do not retry |
+| `4401` | INVALID_AUTH | Missing or invalid API key, expired JWT, inactive subscription, or the Sandbox 7-day evaluation has ended. The reason text says which | Fix the key or [pick a plan](https://tik.tools/pricing), do not retry |
+| `4403` | NO_PERMISSION | The key or JWT does not allow this creator or this website domain | Fix the key or JWT settings, do not retry |
+| `4404` | NOT_LIVE | The creator is not live, or the username does not exist | Retry after a wait: 30 seconds first, then longer |
+| `4429` | TOO_MANY_CONNECTIONS | Rate limit reached, or you are over your plan's connection limit. When a new connection goes over the limit, an older one is closed with this code | Wait 60 seconds, and open fewer connections |
+| `4502` | SWEEP_INITIATED | You closed your own idle connections through the API | Reconnect if you still need the stream |
+| `4555` | MAX_LIFETIME_EXCEEDED | Maximum duration per connection reached (Sandbox: 2 hours, Basic: 8 hours, Pro and Agency Starter: 12 hours, Ultra and Agency Global: 24 hours) | Reconnect |
+| `4556` | WEBCAST_FETCH_ERROR | The connection to the live was interrupted | Reconnect with backoff |
 
 ## Handling Close Codes
 
 ```javascript
-ws.on('close', (code, reason) => {
-  const reasonStr = reason.toString();
+let retryDelay = 1000; // set back to 1000 after each successful connection
 
-  switch (code) {
-    case 4000:
-    case 4001:
-      console.log('Stream offline/ended - stop reconnecting');
-      break;
-    case 4003:
-      console.error('Auth failed - check your API key');
-      break;
-    case 4401:
-      console.error('Sandbox evaluation ended - move to a paid plan');
-      break;
-    case 4005:
-    case 4006:
-      console.warn('Tier limit - upgrade your plan');
-      break;
-    default:
-      // Reconnect with exponential backoff
-      setTimeout(connect, reconnectDelay);
-      reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+ws.on('close', (code, reason) => {
+  // Bad parameters, key or permission: retrying cannot help
+  if ([4400, 4401, 4403].includes(code)) {
+    console.error(`Stopped (${code}): ${reason}`);
+    return;
   }
+
+  // Not live, or live just ended: check back later
+  if (code === 4404 || code === 4005) {
+    setTimeout(connect, 30000);
+    return;
+  }
+
+  // Too many connections or requests
+  if (code === 4429) {
+    setTimeout(connect, 60000);
+    return;
+  }
+
+  // Everything else: reconnect with exponential backoff
+  setTimeout(connect, retryDelay);
+  retryDelay = Math.min(retryDelay * 2, 30000);
 });
 ```
 
 <Tip>
-Don't reconnect on codes `4000`, `4001`, `4003`, `4004`, or `4401` - these indicate permanent conditions that won't change on retry.
+Do not reconnect on `4400`, `4401` or `4403`: the same request will be refused again. To follow many creators, check who is live first with [`bulk_live_check`](/rest-api/bulk-live-check) and connect only to those.
 </Tip>

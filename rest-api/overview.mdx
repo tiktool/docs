@@ -1,7 +1,7 @@
 ---
 noindex: true
 title: "REST API Overview"
-description: "13+ REST endpoints for checking live status, fetching room data, rankings, and more."
+description: "REST endpoints for checking live status, fetching room data, rankings, and more."
 ---
 
 ## Base URL
@@ -40,7 +40,7 @@ A `status_code` of `0` indicates success. Non-zero codes indicate an error with 
 | Method | Endpoint | Description | Min Tier |
 |--------|----------|-------------|----------|
 | `GET` | [`/webcast/check_alive`](/rest-api/check-alive) | Check if a user is live | Sandbox |
-| `POST` | [`/webcast/bulk_live_check`](/rest-api/bulk-live-check) | Batch live status check (up to 200 users) | Sandbox |
+| `POST` | [`/webcast/bulk_live_check`](/rest-api/bulk-live-check) | Batch live status check (up to 200 users) | Basic |
 | `POST` | [`/webcast/room_id`](/rest-api/room-id) | Resolve username to room ID | Sandbox |
 | `GET` | [`/webcast/hashtag_list`](/rest-api/hashtag-list) | Trending live hashtags | Sandbox |
 
@@ -51,8 +51,8 @@ A `status_code` of `0` indicates success. Non-zero codes indicate an error with 
 | `POST` | [`/webcast/room_info`](/rest-api/room-info) | Stream metadata, viewer count, host profile | Sandbox |
 | `POST` | [`/webcast/room_video`](/rest-api/room-video) | HLS/FLV stream URLs | Sandbox |
 | `GET` | [`/webcast/room_cover`](/rest-api/room-cover) | Stream cover/thumbnail image | Sandbox |
-| `GET` | [`/webcast/rankings`](/rest-api/rankings) | Real-time gifter leaderboard | Sandbox |
-| `POST` | [`/webcast/fetch`](/rest-api/fetch) | HTTP long-polling for events | Sandbox |
+| `GET` | [`/webcast/rankings`](/rest-api/rankings) | Signed room ranking request (for live top viewers use the [WebSocket](/websocket/events)) | Sandbox |
+| `POST` | [`/webcast/fetch`](/rest-api/fetch) | HTTP long-polling for events | Basic |
 
 ### Signing & Credentials
 
@@ -66,7 +66,7 @@ A `status_code` of `0` indicates success. Non-zero codes indicate an error with 
 
 | Method | Endpoint | Description | Min Tier |
 |--------|----------|-------------|----------|
-| `POST` | [`/webcast/resolve_user_ids`](/rest-api/resolve-user-ids) | Resolve numeric user IDs to usernames | Sandbox |
+| `POST` | [`/webcast/resolve_user_ids`](/rest-api/resolve-user-ids) | Resolve numeric user IDs to usernames | Basic |
 | `GET` | [`/webcast/gift_info`](/rest-api/gift-info) | Gift catalog with diamond values | Sandbox |
 
 ### Account

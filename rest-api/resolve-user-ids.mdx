@@ -12,7 +12,7 @@ Resolve numeric TikTok user IDs to their corresponding usernames (`unique_id`/`d
 
 **Caching:** Results are cached server-side for 24 hours. Repeated lookups for the same user IDs are instant and don't count toward rate limits.
 
-**Response data:** Returns an array of `{ user_id, unique_id, nickname, avatar_url }` objects. Users whose IDs can't be resolved (deleted accounts, banned users) are returned with `unique_id: null`.
+**Response data:** Returns an object keyed by user ID. Each value is `{ userId, username, nickname, avatarUrl, cached }`. IDs that can't be resolved are returned with `username: null`.
 
 ### Parameters
 
@@ -23,7 +23,7 @@ Resolve numeric TikTok user IDs to their corresponding usernames (`unique_id`/`d
 ### Response
 
 ```json
-{ "status_code": 0, "data": { "123456": { "userId": "123456", "username": "john_doe", "cached": false } } }
+{ "status_code": 0, "data": { "123456": { "userId": "123456", "username": "john_doe", "nickname": "John", "avatarUrl": "https://...", "cached": false } } }
 ```
 
 ### Examples

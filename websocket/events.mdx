@@ -1,7 +1,7 @@
 ---
 noindex: true
 title: "WebSocket Events"
-description: "Complete reference for all 30+ real-time events available via the TikTok Live WebSocket API."
+description: "Complete reference for all 90+ real-time events available via the TikTok Live WebSocket API."
 ---
 
 ## Event Types
@@ -1098,7 +1098,7 @@ Periodic viewer count update.
     "type": "roomUserSeq",
     "viewerCount": 1234,
     "topViewers": [
-      { "user": { "uniqueId": "top1" }, "coinCount": 500 }
+      { "rank": 1, "score": 500, "user": { "uniqueId": "top1" } }
     ]
   }
 }
@@ -1107,7 +1107,7 @@ Periodic viewer count update.
 | Field | Type | Description |
 |-------|------|-------------|
 | `viewerCount` | number | Current viewer count |
-| `topViewers` | array | Top gifters with coin counts |
+| `topViewers` | array | Top viewers in the room, each with `rank`, `score` and `user` |
 
 ---
 
