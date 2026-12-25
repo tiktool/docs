@@ -6,22 +6,22 @@ description: "Connect to any TikTok LIVE stream and receive real-time chat, gift
 ---
 
 <Note>
-**Base URL:** `wss://api.tik.tools` (WebSocket) · `https://api.tik.tools` (REST)
+**Base URL:** `wss://api.tik.tools` (WebSocket) - `https://api.tik.tools` (REST)
 </Note>
 
 ## Welcome to TikTool
 
-TikTool is the **developer-first TikTok LIVE API**. Connect to any live stream and receive real-time events - chat messages, virtual gifts, likes, follows, viewer counts, battles, and more - with **sub-50ms latency**. Live service health is published at [tik.tools/status](https://tik.tools/status).
+TikTok's own developer product list names no API for LIVE chat, gifts or viewers. TikTool is an independent TikTok LIVE API: open a WebSocket with a creator's username and an API key, and chat messages, gifts, likes, follows, viewer counts and battles from that public LIVE arrive as JSON in real time. No TikTok login is needed. Live service health is published at [tik.tools/status](https://tik.tools/status).
 
 <CardGroup cols={2}>
   <Card title="Quick Start" icon="rocket" href="/quickstart">
     Get connected to a live stream in under 30 seconds with code in 6 languages.
   </Card>
   <Card title="WebSocket API" icon="plug" href="/websocket/connection">
-    Real-time events via WebSocket. 30+ event types. Sub-50ms latency.
+    Real-time events via WebSocket. 90+ event types as JSON.
   </Card>
   <Card title="REST API" icon="server" href="/rest-api/overview">
-    16 REST endpoints for signing, live checks, room data, rankings, and more.
+    REST endpoints for live checks, room data, the gift catalog, and more.
   </Card>
 </CardGroup>
 
@@ -35,7 +35,7 @@ const ws = new WebSocket('wss://api.tik.tools?uniqueId=streamer&apiKey=YOUR_KEY'
 ws.on('message', (raw) => {
   const { event, data } = JSON.parse(raw);
   if (event === 'chat') console.log(`${data.user.uniqueId}: ${data.comment}`);
-  if (event === 'gift') console.log(`🎁 ${data.user.uniqueId} sent ${data.giftName} (${data.diamondCount}💎)`);
+  if (event === 'gift') console.log(`${data.user.uniqueId} sent ${data.giftName} (${data.diamondCount} diamonds)`);
 });
 ```
 
@@ -84,7 +84,7 @@ ws.connect();
 ## Why TikTool?
 
 <CardGroup cols={3}>
-  <Card title="30+ Real-Time Events" icon="bolt">
+  <Card title="90+ Real-Time Events" icon="bolt">
     Chat, gifts, likes, follows, battles, viewer counts, room pins, shares - all delivered as structured JSON.
   </Card>
   <Card title="6 Languages" icon="code">
@@ -92,9 +92,6 @@ ws.connect();
   </Card>
   <Card title="7-Day Sandbox" icon="gift">
     7-day evaluation, no credit card: 5,000 requests/day, 3 WebSocket connections, 50 WebSocket sessions per 24 hours. Move to a paid plan to keep building.
-  </Card>
-  <Card title="Sub-50ms Latency" icon="gauge-high">
-    Events arrive in under 50 milliseconds. Live service health at tik.tools/status.
   </Card>
   <Card title="Open Source SDK" icon="github">
     MIT-licensed Node.js and Python SDKs. Full source on GitHub.
@@ -121,10 +118,10 @@ Sandbox is a free 7-day evaluation counted from the day your account was created
 
 <CardGroup cols={2}>
   <Card title="WebSocket Events Reference" icon="list" href="/websocket/events">
-    All 30+ event types with JSON schemas and field descriptions.
+    The most used event types with JSON examples and field descriptions.
   </Card>
   <Card title="REST API Endpoints" icon="server" href="/rest-api/overview">
-    16 endpoints: signing, live checks, room data, rankings, gifts, and more.
+    Live checks, room data, the gift catalog, and more.
   </Card>
   <Card title="Node.js SDK" icon="js" href="/sdks/nodejs">
     npm install @tiktool/live - event-driven API with auto-reconnect.
