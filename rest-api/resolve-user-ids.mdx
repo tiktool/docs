@@ -10,7 +10,7 @@ Resolve numeric TikTok user IDs to their corresponding usernames (`unique_id`/`d
 
 **When you need this:** TikTok's internal APIs and WebSocket events often send numeric user IDs (like `6892636847263982593`) instead of readable usernames. This endpoint converts them back to `@username` format.
 
-**Caching:** Results are cached server-side for 24 hours. Repeated lookups for the same user IDs are instant and don't count toward rate limits.
+**Caching:** Results are cached for up to 1 hour, so repeated lookups are faster. Every call counts toward your rate limits and your plan's daily lookup limit.
 
 **Response data:** Returns an object keyed by user ID. Each value is `{ userId, username, nickname, avatarUrl, cached }`. IDs that can't be resolved are returned with `username: null`.
 

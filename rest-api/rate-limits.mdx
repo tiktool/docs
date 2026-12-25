@@ -17,7 +17,7 @@ Check your current API key's rate limit status, tier information, and remaining 
 ### Response
 
 ```json
-{ "status_code": 0, "data": { "tier": "basic", "api": { "limit": 30, "remaining": 28, "reset_at": 1234567890 }, "websocket": { "limit": 20, "current": 2 }, "daily": { "limit": 10000, "used": 2, "remaining": 9998, "reset_at": "2026-01-02T00:00:00.000Z" }, "bulk_check_limit": 10 } }
+{ "status_code": 0, "data": { "tier": "basic", "api": { "limit": 30, "remaining": 28, "reset_at": 1234567890 }, "websocket": { "limit": 20, "current": 2 }, "daily": { "limit": 10000, "used": 2, "remaining": 9998, "reset_at": "2026-01-02T00:00:00.000Z" }, "profile_lookups": { "limit": 500, "used": 0, "remaining": 500, "reset_at": "2026-01-02T00:00:00.000Z" }, "bulk_check_limit": 10 } }
 ```
 
 ### Examples
