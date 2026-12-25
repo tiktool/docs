@@ -34,9 +34,10 @@ def on_gift(event):
 def on_like(event):
     print(f"[like] {event['user']['uniqueId']} liked (total: {event['totalLikes']})")
 
-@client.on("follow")
-def on_follow(event):
-    print(f"[follow] {event['user']['uniqueId']} followed")
+@client.on("social")
+def on_social(event):
+    # action is "follow", "share" or "repost"
+    print(f"[{event['action']}] {event['user']['uniqueId']}")
 
 @client.on("roomUserSeq")
 def on_viewers(event):

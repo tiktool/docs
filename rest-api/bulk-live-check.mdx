@@ -10,7 +10,7 @@ Check live status for multiple TikTok users in a single request. Returns the sam
 
 **Batch limits:** Basic: up to 10 users, Pro and Agency Starter: up to 50 users, Ultra: up to 100 users, Agency Global: up to 200 users per request. Not included in Sandbox. Pass usernames as a JSON array in the request body.
 
-**Response data:** Returns an array with one entry per user: `unique_id`, `alive` (true or false), `alive_status`, `room_id`, `title` and `user_count`. Use `alive` to tell who is live: an offline user can still have a `room_id` from an earlier live, and `title` and `user_count` can be `null`.
+**Response data:** Returns an array with one entry per user: `unique_id`, `alive` (true, false or null), `alive_status` (`live`, `offline` or `unknown`), `room_id`, `title` and `user_count`. Use `alive_status` to tell who is live. `unknown` means the check could not get an answer for that user (`alive` is `null`), so do not treat it as offline: check that user again. Also, an offline user can still have a `room_id` from an earlier live, and `title` and `user_count` can be `null`.
 
 **Use cases:** Creator monitoring dashboards that track dozens of streamers, automated alert systems, multi-stream aggregators, or periodically scanning talent rosters to detect who's live.
 
@@ -42,7 +42,7 @@ const res = await fetch('https://api.tik.tools/webcast/bulk_live_check?apiKey=YO
   body: JSON.stringify({ unique_ids: ['user1', 'user2', 'user3'] })
 });
 const { data } = await res.json();
-data.forEach((u) => console.log(`${u.unique_id}: ${u.alive ? 'Live' : 'Offline'}`));
+data.forEach((u) => console.log(`${u.unique_id}: ${u.alive_status}`));
 ````
 
 ```python Python
@@ -51,7 +51,7 @@ res = requests.post('https://api.tik.tools/webcast/bulk_live_check',
     params={'apiKey': 'YOUR_KEY'},
     json={'unique_ids': ['user1', 'user2', 'user3']})
 for u in res.json()['data']:
-    print(f"{u['unique_id']}: {'Live' if u['alive'] else 'Offline'}")
+    print(f"{u['unique_id']}: {u['alive_status']}")
 ```
 
 ```bash cURL

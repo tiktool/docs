@@ -1,7 +1,7 @@
 ---
 noindex: true
 title: "WebSocket Events"
-description: "Complete reference for all 90+ real-time events available via the TikTok Live WebSocket API."
+description: "Reference for the most used of the 90+ real-time events in the TikTok Live WebSocket API, with example JSON."
 ---
 
 ## Event Types
@@ -1055,35 +1055,25 @@ SMB (small/medium-business) board overlay - a styled sponsor/business panel rend
 
 ---
 
-### follow
+### social
 
-A viewer follows the streamer.
+A viewer follows the streamer, or shares or reposts the live stream. All three arrive as one `social` event: read `action` to tell them apart. There are no separate `follow` or `share` events.
 
 ```json
 {
-  "event": "follow",
+  "event": "social",
   "data": {
-    "type": "follow",
+    "type": "social",
+    "action": "follow",
     "user": { "uniqueId": "new_follower", "nickname": "New Follower" }
   }
 }
 ```
 
----
-
-### share
-
-A viewer shares the live stream.
-
-```json
-{
-  "event": "share",
-  "data": {
-    "type": "share",
-    "user": { "uniqueId": "sharer", "nickname": "Share User" }
-  }
-}
-```
+| Field | Type | Description |
+|-------|------|-------------|
+| `action` | string | `"follow"`, `"share"` or `"repost"`. Ignore values you do not know. |
+| `user` | object | The viewer who did it. |
 
 ---
 
@@ -1308,15 +1298,15 @@ A message is pinned in the live room.
 
 ---
 
-### emote
+### emoteChat
 
 An animated emote is sent.
 
 ```json
 {
-  "event": "emote",
+  "event": "emoteChat",
   "data": {
-    "type": "emote",
+    "type": "emoteChat",
     "emoteId": "7012345",
     "emoteUrl": "https://...",
     "user": { "uniqueId": "emoter" }
@@ -1344,15 +1334,15 @@ A treasure box / envelope event.
 
 ---
 
-### questionNew
+### question
 
 A Q&A question is submitted.
 
 ```json
 {
-  "event": "questionNew",
+  "event": "question",
   "data": {
-    "type": "questionNew",
+    "type": "question",
     "questionText": "When did you start streaming?",
     "user": { "uniqueId": "curious_viewer" }
   }

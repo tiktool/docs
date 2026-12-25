@@ -46,16 +46,15 @@ client.on('chat', (event) => { /* chat message */ });
 client.on('gift', (event) => { /* virtual gift */ });
 client.on('like', (event) => { /* likes */ });
 client.on('member', (event) => { /* viewer joined */ });
-client.on('follow', (event) => { /* new follower */ });
-client.on('share', (event) => { /* stream shared */ });
+client.on('social', (event) => { /* event.action: 'follow', 'share' or 'repost' */ });
 client.on('roomUserSeq', (event) => { /* viewer count update */ });
 client.on('subscribe', (event) => { /* new subscriber */ });
 client.on('battle', (event) => { /* PK on/off */ });
 client.on('battleArmies', (event) => { /* PK score + MVP breakdown */ });
 client.on('battleItemCard', (event) => { /* x2/x3 boosters, gloves, mist, ... */ });
-client.on('emote', (event) => { /* animated emote */ });
+client.on('emoteChat', (event) => { /* animated emote */ });
 client.on('envelope', (event) => { /* treasure box */ });
-client.on('questionNew', (event) => { /* Q&A question */ });
+client.on('question', (event) => { /* Q&A question */ });
 client.on('roomPin', (event) => { /* starred / pinned message */ });
 ```
 
